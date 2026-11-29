@@ -94,7 +94,9 @@
       <div class="stage3d">
         <div class="scene" tabindex="0" aria-label="카드뉴스 첫 장 묶음. 좌우 화살표로 넘기고 Enter로 엽니다">
           <div class="stack" id="carousel-stack">
-          <!-- 새 카드뉴스는 맨 앞(이 줄 바로 아래)에 넣는다 -->
+          <!-- 카드뉴스 카드는 scripts/update-instagram.mjs가 data/instagram.json으로 자동으로 다시 만든다(인스타그램 @zululove333 새 게시물 자동 반영, Behold 피드).
+               제목·사진을 고칠 때는 이 사이를 직접 고치지 말고 data/instagram.json을 고친 뒤 node scripts/update-instagram.mjs --render -->
+          <!-- carousel:cards:start -->
           <a class="c3" href="https://www.instagram.com/p/DfvQZq-lRYY/" target="_blank" rel="noopener" data-title="앤트워프, 라프 시몬스에게 한 발짝 다가가기">
             <div class="face"><img src="images/carousel-8/01.jpg" alt="카드뉴스 첫 장. 비닐에 싸인 거리의 쓰레기통 사진 위에 '앤트워프, 라프 시몬스에게 한 발짝 다가가기' 문구" width="864" height="1080"></div>
             <span class="tag">게시물 보기 ↗</span>
@@ -127,6 +129,7 @@
             <div class="face"><img src="images/carousel-4/01.jpg" alt="카드뉴스 첫 장. 초록 티셔츠에 프린트된 흑백 인물 사진 위에 '아무도 묻지 않는 티셔츠' 제목" width="864" height="1080"></div>
             <span class="tag">게시물 보기 ↗</span>
           </a>
+          <!-- carousel:cards:end -->
           </div>
         </div>
       </div>

@@ -1,0 +1,79 @@
+{
+  "account": "zululove333",
+  "feedUrl": "https://feeds.behold.so/TETKvNbYITZAvFor8rVK",
+  "note": "카드뉴스 목록 원본. 최신순. titleSource: manual(직접 적음)·ocr(첫 장 글씨)·caption(캡션 첫 줄)·none. 이미 있는 게시물의 제목·사진은 자동 작업이 덮어쓰지 않음",
+  "posts": [
+    {
+      "shortcode": "DfvQZq-lRYY",
+      "id": null,
+      "timestamp": null,
+      "image": "images/carousel-8/01.jpg",
+      "title": "앤트워프, 라프 시몬스에게 한 발짝 다가가기",
+      "titleSource": "manual",
+      "alt": "카드뉴스 첫 장. 비닐에 싸인 거리의 쓰레기통 사진 위에 '앤트워프, 라프 시몬스에게 한 발짝 다가가기' 문구"
+    },
+    {
+      "shortcode": "DfZdMoUjiRm",
+      "id": null,
+      "timestamp": null,
+      "image": "images/carousel-7/01.jpg",
+      "title": "HOUDINI × DEMON 투박함과 우아함, 문명과 야생의 만남",
+      "titleSource": "manual",
+      "alt": "카드뉴스 첫 장. 어두운 배경 속 회색 부츠를 신은 다리 사진 위에 'HOUDINI', 'DEMON' 로고와 '투박함과 우아함, 문명과 야생의 만남' 문구"
+    },
+    {
+      "shortcode": "DfR_40tjjbe",
+      "id": null,
+      "timestamp": null,
+      "image": "images/carousel-6/01.jpg",
+      "title": "VILLAGE PM 스케이트, 클라이밍, 패션 그 사이 어딘가",
+      "titleSource": "manual",
+      "alt": "카드뉴스 첫 장. 검정·회색 클라이밍 슈즈 사진 위에 'VILLAGE PM' 로고와 '스케이트, 클라이밍, 그 사이 어딘가 패션' 문구"
+    },
+    {
+      "shortcode": "DfKdB0XiA5V",
+      "id": null,
+      "timestamp": null,
+      "image": "images/carousel-5/01.jpg",
+      "title": "SERENA LI 아웃도어 기능은 그대로, 자연에서 일상으로",
+      "titleSource": "manual",
+      "alt": "카드뉴스 첫 장. 바위 절벽 앞 쓰러진 나무에 앉은 모델 사진 위에 'SERENA LI'와 '아웃도어 기능은 그대로, 자연에서 일상으로' 문구"
+    },
+    {
+      "shortcode": "De_ek8uCEO2",
+      "id": null,
+      "timestamp": null,
+      "image": "images/carousel-1/01.jpg",
+      "title": "산악인들의 어그 부츠",
+      "titleSource": "manual",
+      "alt": "카드뉴스 첫 장. 아크테릭스 부츠 사진 위에 '산악인들의 어그 부츠' 제목"
+    },
+    {
+      "shortcode": "De89IGfiJCN",
+      "id": null,
+      "timestamp": null,
+      "image": "images/carousel-2/01.jpg",
+      "title": "Goldwin 0와 Nur Abbas",
+      "titleSource": "manual",
+      "alt": "카드뉴스 첫 장. 푸른 하늘과 모래 언덕 위 실루엣 인물 사진 위에 'Goldwin 0와 Nur Abbas' 제목"
+    },
+    {
+      "shortcode": "De1B1-sCPD4",
+      "id": null,
+      "timestamp": null,
+      "image": "images/carousel-3/01.jpg",
+      "title": "꿈과 희망을 전하는 앤트워프 디자이너와의 인터뷰",
+      "titleSource": "manual",
+      "alt": "카드뉴스 첫 장. 분홍 퍼 재킷과 구름 모양 선글라스를 쓴 모델 사진 위에 'Florentina Leitner' 손글씨와 '꿈과 희망을 전하는 앤트워프 디자이너와의 인터뷰' 제목"
+    },
+    {
+      "shortcode": "DdJSaGcDizI",
+      "id": null,
+      "timestamp": null,
+      "image": "images/carousel-4/01.jpg",
+      "title": "아무도 묻지 않는 티셔츠",
+      "titleSource": "manual",
+      "alt": "카드뉴스 첫 장. 초록 티셔츠에 프린트된 흑백 인물 사진 위에 '아무도 묻지 않는 티셔츠' 제목"
+    }
+  ]
+}

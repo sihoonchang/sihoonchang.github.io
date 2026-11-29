@@ -1,6 +1,8 @@
-# 블로그 새 글 자동 반영 + 사이트 게시
+# 블로그 새 글 · 인스타그램 카드뉴스 자동 반영 + 사이트 게시
 #
 # - 3시간마다: 네이버 블로그에 새 글이 있는지 보고, 있으면 01 블로그 칸에 넣은 뒤 사이트를 다시 게시
+# - 같은 때 인스타그램(@zululove333)에 새 게시물이 있으면 첫 장을 카드뉴스 고리 맨 앞에 넣음(첫 장 글씨를 읽어 제목으로)
+#   인스타그램 게시물은 Behold JSON 피드(data/instagram.json의 feedUrl)로 읽음. 비밀값 필요 없음. Behold 무료 요금제는 하루 한 번 갱신
 # - main에 직접 올렸을 때(디자인 수정 등): 블로그를 한 번 확인한 뒤 사이트를 게시
 # - Actions 탭의 "Run workflow" 버튼으로 언제든 바로 돌릴 수 있음
 #
@@ -35,14 +37,41 @@ jobs:
       - name: 네이버 블로그 새 글 확인
         run: node scripts/update-blog.mjs
 
+      # ---- 인스타그램 카드뉴스 (실패해도 블로그·게시는 계속) ----
+      - name: 인스타그램 새 게시물 확인
+        id: igcheck
+        continue-on-error: true
+        env:
+          IG_FEED_SAVE: ${{ runner.temp }}/ig-feed.json
+        run: node scripts/update-instagram.mjs --check
+
+      - name: 글씨 읽기 도구 설치 (새 게시물이 있을 때만)
+        if: steps.igcheck.outputs.new == 'true'
+        continue-on-error: true
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq imagemagick tesseract-ocr > /dev/null
+          mkdir -p "$RUNNER_TEMP/tessdata"
+          for l in kor eng; do
+            curl -sSfL -o "$RUNNER_TEMP/tessdata/$l.traineddata" "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/main/$l.traineddata"
+          done
+          echo "TESSDATA_PREFIX=$RUNNER_TEMP/tessdata" >> "$GITHUB_ENV"
+
+      - name: 인스타그램 새 게시물 반영
+        if: steps.igcheck.outputs.new == 'true'
+        continue-on-error: true
+        env:
+          IG_FEED_FILE: ${{ runner.temp }}/ig-feed.json
+        run: node scripts/update-instagram.mjs
+
       - name: 바뀐 것이 있으면 저장
         id: save
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -n "$(git status --porcelain -- index.html data)" ]; then
-            git add index.html data
-            git commit -m "블로그 새 글 자동 반영"
+          if [ -n "$(git status --porcelain -- index.html data images)" ]; then
+            git add index.html data images
+            git commit -m "블로그·인스타그램 자동 반영"
             git push
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
