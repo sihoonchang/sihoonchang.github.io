@@ -41,7 +41,7 @@
   --fs-body: 1rem;
   --fs-lead: 1.125rem;
   --fs-title: 1.5rem;
-  --fs-hero: clamp(2rem, 6.2vw, 4.75rem);
+  --fs-hero: clamp(2.25rem, 6vw, 5.5rem);
 
   /* 둥근 정도 */
   --r-card: 40px;
@@ -734,6 +734,8 @@ html.pager-down .pager-head .mark { pointer-events: none; }
   padding-inline: 16px; color: var(--muted); font-size: var(--fs-small);
 }
 .hero-contact a { text-decoration: none; }
+/* 소개 문장: 큰 글씨, "관심사를 줄기 삼아 / 다양한 영역을 탐구합니다." 두 줄. 휴대폰은 화면 폭에 맞춰 */
+@media (max-width: 760px) { .page-hero .hero h1 { font-size: clamp(1.9rem, 9vw, 2.6rem); } }
 .hero-contact a:hover { color: var(--g3); }
 
 /* 블로그·카드뉴스 화면: 3D 카드 묶음만 */
