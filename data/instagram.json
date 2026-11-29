@@ -4,18 +4,54 @@
   "note": "카드뉴스 목록 원본. 최신순. titleSource: manual(직접 적음)·ocr(첫 장 글씨)·caption(캡션 첫 줄)·none. 이미 있는 게시물의 제목·사진은 자동 작업이 덮어쓰지 않음",
   "posts": [
     {
+      "shortcode": "DgK1awkiJ6M",
+      "id": "18122670442971167",
+      "timestamp": "2026-11-25T15:18:29+0000",
+      "image": "images/carousel-12/01.jpg",
+      "title": "WALK GENTLY 사뿐히 걷는다는 것이 가지는 의미",
+      "titleSource": "ocr",
+      "alt": "카드뉴스 첫 장. 'WALK GENTLY 사뿐히 걷는다는 것이 가지는 의미' 문구"
+    },
+    {
+      "shortcode": "DgFVdbAiNH8",
+      "id": "18171108259475119",
+      "timestamp": "2026-11-23T12:03:02+0000",
+      "image": "images/carousel-11/01.jpg",
+      "title": "포스트 아카이브 팩션의 디자인 언어와는 사뭇 다른 아티저널 브랜드, @temple.artisanal 는 …",
+      "titleSource": "caption",
+      "alt": "카드뉴스 첫 장. '포스트 아카이브 팩션의 디자인 언어와는 사뭇 다른 아티저널 브랜드, @temple.artisanal 는 …' 문구"
+    },
+    {
+      "shortcode": "Df5NCXzGiTp",
+      "id": "17980465632142747",
+      "timestamp": "2026-11-18T18:58:33+0000",
+      "image": "images/carousel-10/01.jpg",
+      "title": "스톤 아일랜드가 만든 클라이밍 슈즈",
+      "titleSource": "ocr",
+      "alt": "카드뉴스 첫 장. '스톤 아일랜드가 만든 클라이밍 슈즈' 문구"
+    },
+    {
       "shortcode": "DfvQZq-lRYY",
-      "id": null,
-      "timestamp": null,
+      "id": "18031261709914296",
+      "timestamp": "2026-11-14T22:15:32+0000",
       "image": "images/carousel-8/01.jpg",
       "title": "앤트워프, 라프 시몬스에게 한 발짝 다가가기",
       "titleSource": "manual",
       "alt": "카드뉴스 첫 장. 비닐에 싸인 거리의 쓰레기통 사진 위에 '앤트워프, 라프 시몬스에게 한 발짝 다가가기' 문구"
     },
     {
+      "shortcode": "DfkRSKoDvLm",
+      "id": "18024875084941454",
+      "timestamp": "2026-11-10T15:51:36+0000",
+      "image": "images/carousel-9/01.jpg",
+      "title": "In Karma We Trust 즐기는 자 들의 2",
+      "titleSource": "ocr",
+      "alt": "카드뉴스 첫 장. 'In Karma We Trust 즐기는 자 들의 2' 문구"
+    },
+    {
       "shortcode": "DfZdMoUjiRm",
-      "id": null,
-      "timestamp": null,
+      "id": "18100843502425131",
+      "timestamp": "2026-11-06T11:04:03+0000",
       "image": "images/carousel-7/01.jpg",
       "title": "HOUDINI × DEMON 투박함과 우아함, 문명과 야생의 만남",
       "titleSource": "manual",
