@@ -877,11 +877,16 @@ html.ring-dragging, html.ring-dragging * { cursor: grabbing !important; }
   backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
   font-size: 0.95rem; box-shadow: 0 10px 30px -12px rgba(20, 20, 18, 0.35);
   opacity: 0; scale: 0.6;
-  transition: translate 0.55s cubic-bezier(0.2, 0.75, 0.2, 1), opacity 0.35s ease, scale 0.45s cubic-bezier(0.3, 0.6, 0.15, 1);
+  /* 위치(translate)는 js/interview.js가 매 프레임 부드럽게 옮김 → 여기서는 전환하지 않음 */
+  transition: opacity 0.25s ease, scale 0.3s ease, transform 0.35s cubic-bezier(0.3, 0.6, 0.15, 1);
+  will-change: translate, transform;
 }
 .iv-play span { translate: 2px 0; }
-.iv-strip.is-open .iv-play { opacity: 1; scale: 1; transition-delay: 0s, 0.35s, 0.35s; }
-.iv-strip.is-open .iv-media:hover .iv-play { scale: 1.12; }
+/* 띠가 펼쳐지면 살짝 늦게 톡 나타남 */
+.iv-strip.is-open .iv-play { animation: iv-pop 0.5s cubic-bezier(0.3, 0.6, 0.15, 1) 0.35s both; }
+@keyframes iv-pop { from { opacity: 0; scale: 0.6; } to { opacity: 1; scale: 1; } }
+/* 커서가 영상 위에 있으면 조금 커짐(나타나는 움직임과 겹치지 않게 transform으로) */
+.iv-strip.is-open .iv-media:hover .iv-play { transform: scale(1.12); }
 .iv-media:focus-visible { outline: 2px solid var(--g3); outline-offset: -2px; }
 
 /* 펼쳐진 띠의 글: 영상 옆 남는 자리에, 펼쳐진 뒤 아래에서 떠오름 */

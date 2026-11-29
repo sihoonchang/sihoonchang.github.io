@@ -4,7 +4,7 @@
      (띠 폭이 바뀌면서 커서 밑의 띠가 저절로 바뀌어 왔다 갔다 하지 않게, 커서가 실제로 움직였을 때만 바꿈)
    - 접힌 띠를 누르면(휴대폰은 톡) 그 띠가 펼쳐지고, 펼쳐진 영상을 누르면 소리와 함께 크게 재생(js/video-modal.js)
    - 띠가 접히면 영상은 바로 감추고(흐린 사진과 겹쳐 보이는 잔상 방지), 글 칸은 펼친 뒤의 폭으로 고정해 움직이는 동안 글자가 출렁이지 않게 함
-   - 펼쳐진 영상 위의 ▶ 동그라미가 커서를 살짝 늦게 따라다님
+   - 펼쳐진 영상 위의 ▶ 동그라미가 커서를 살짝 늦게, 부드럽게 따라다님(매 프레임 조금씩 다가가는 방식)
    - 키보드: Tab으로 띠를 고르면 펼쳐지고 Enter로 재생
    - 인터뷰 화면이 아닐 때, 영상 팝업이 떠 있을 때, 창이 가려졌을 때는 미리보기 영상을 멈춤
    - 아래 두 줄(업무 능력·도구)은 서로 반대 방향으로 천천히 흐르고, 커서를 올리면 멈춤. 화면 폭에 맞춰 알약을 이어 붙여 끊김 없이 돎
@@ -84,17 +84,34 @@
     if (k !== open && e.target.matches(':focus-visible')) setOpen(k);
   }));
 
-  // ▶ 동그라미가 커서를 살짝 늦게 따라다님 (CSS transition이 부드럽게 이어 줌)
+  // ▶ 동그라미가 커서를 살짝 늦게, 부드럽게 따라다님
+  //  - 매 프레임 목표(커서) 쪽으로 조금씩 다가가는 방식(시간 상수 약 0.12초). 커서 신호가 고르지 않아도 끊기거나 튀지 않음
+  //    (예전에는 커서가 움직일 때마다 CSS 전환을 새로 시작해서, 특히 사파리에서 동그라미가 팅기듯 움직였음)
+  //  - 영상 밖으로 나가면 같은 방식으로 천천히(약 0.26초) 가운데로 돌아감. 영상 가장자리에서 잘리지 않게 안쪽에 머묾
   strips.forEach((s) => {
     const m = s.querySelector('.iv-media');
     const dot = m && m.querySelector('.iv-play');
     if (!dot) return;
+    const st = { x: 0, y: 0, tx: 0, ty: 0, tau: 120, raf: 0, t: 0 };
+    const clamp = (v, lo, hi) => (hi < lo ? (lo + hi) / 2 : Math.max(lo, Math.min(hi, v)));
+    const step = (now) => {
+      const dt = Math.min(64, now - (st.t || now - 16)); st.t = now;
+      const k = 1 - Math.exp(-dt / st.tau);
+      st.x += (st.tx - st.x) * k; st.y += (st.ty - st.y) * k;
+      dot.style.translate = `${st.x.toFixed(2)}px ${st.y.toFixed(2)}px`;
+      if (Math.abs(st.tx - st.x) > 0.15 || Math.abs(st.ty - st.y) > 0.15) st.raf = requestAnimationFrame(step);
+      else { st.x = st.tx; st.y = st.ty; dot.style.translate = `${st.x}px ${st.y}px`; st.raf = 0; st.t = 0; }
+    };
+    const kick = () => { if (!st.raf) st.raf = requestAnimationFrame(step); };
     m.addEventListener('pointermove', (e) => {
       if (e.pointerType !== 'mouse' || !s.classList.contains('is-open')) return;
       const r = m.getBoundingClientRect();
-      dot.style.translate = `${(e.clientX - r.left - r.width / 2).toFixed(1)}px ${(e.clientY - r.top - r.height / 2).toFixed(1)}px`;
+      const pad = dot.offsetWidth / 2 + 10;
+      st.tx = clamp(e.clientX - r.left, pad, r.width - pad) - r.width / 2;
+      st.ty = clamp(e.clientY - r.top, pad, r.height - pad) - r.height / 2;
+      st.tau = 120; kick();
     });
-    m.addEventListener('pointerleave', () => { dot.style.translate = ''; });
+    m.addEventListener('pointerleave', () => { st.tx = 0; st.ty = 0; st.tau = 260; kick(); });
   });
 
   window.addEventListener('pager:change', (e) => { active = e.detail.id === root.id; sync(); });
