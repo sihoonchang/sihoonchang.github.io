@@ -114,7 +114,7 @@
     m.addEventListener('pointerleave', () => { st.tx = 0; st.ty = 0; st.tau = 260; kick(); });
   });
 
-  window.addEventListener('pager:change', (e) => { active = e.detail.id === root.id; sync(); });
+  window.addEventListener('pager:change', (e) => { active = e.detail.id === root.id; sync(); flowState(); });
   document.addEventListener('visibilitychange', sync);
   new MutationObserver(sync).observe(html, { attributes: true, attributeFilter: ['class'] });
 
@@ -130,9 +130,25 @@
     for (let total = w; total < need; total += w) {
       items.forEach((n) => { const c = n.cloneNode(true); c.setAttribute('data-clone', ''); c.setAttribute('aria-hidden', 'true'); run.appendChild(c); });
     }
-    run.style.setProperty('--w', `${w.toFixed(1)}px`);
-    run.style.setProperty('--dur', `${(w / 26).toFixed(1)}s`);   // 초당 약 26px
+    // 흐르는 움직임은 Web Animations로 만들어 그래픽 처리 장치가 맡게 함(CSS 변수를 쓴 애니메이션은 매 프레임 다시 계산돼 버벅임)
+    if (run._flow) run._flow.cancel();
+    run._flow = run.animate(
+      [{ transform: 'translate3d(0, 0, 0)' }, { transform: `translate3d(${-w.toFixed(1)}px, 0, 0)` }],
+      { duration: (w / 26) * 1000, iterations: Infinity, easing: 'linear', direction: run.closest('.iv-row-rev') ? 'reverse' : 'normal' },
+    );                                                           // 초당 약 26px
+    flowState();
   };
+  // 인터뷰 화면이 아니거나 커서를 올렸을 때는 멈춤
+  const flowState = () => runs.forEach((r) => {
+    if (!r._flow) return;
+    const hold = !active || r.closest('.iv-row').matches(':hover');
+    if (hold && r._flow.playState === 'running') r._flow.pause();
+    else if (!hold && r._flow.playState !== 'running') r._flow.play();
+  });
+  root.querySelectorAll('.iv-row').forEach((row) => {
+    row.addEventListener('pointerenter', flowState);
+    row.addEventListener('pointerleave', () => requestAnimationFrame(flowState));
+  });
   const fillAll = () => runs.forEach(fill);
   fillAll();
 

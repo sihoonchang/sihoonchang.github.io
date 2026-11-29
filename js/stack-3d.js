@@ -190,18 +190,33 @@
 
     // 화면 밖에 있을 때는 계산을 쉼
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver((es) => { visible = es[0].isIntersecting; }, { rootMargin: '200px' }).observe(stageEl);
+      new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible) wake(); }, { rootMargin: '200px' }).observe(stageEl);
     }
 
+    // 크기는 바뀔 때만 잼(매 프레임 재면 브라우저가 그때마다 배치를 다시 계산함)
+    let cw = stack.offsetWidth, ch = stack.offsetHeight;
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(() => { cw = stack.offsetWidth; ch = stack.offsetHeight; wake(); }).observe(stack);
+    }
+    // 카드마다 마지막으로 쓴 값을 기억해 두고, 바뀐 것만 씀(같은 값을 매 프레임 다시 쓰면 사파리가 매번 다시 그림)
+    cards.forEach((c) => {
+      c.face = c.el.querySelector('.face'); c.back = c.el.querySelector('.back');
+      c.t = ''; c.o = ''; c.pe = ''; c.on = false; c.goal = 0;
+    });
+    let lastStack = '';
+
+    // 움직일 것이 있을 때만 매 프레임 계산하고, 고리가 멈추면 쉼. 손·휠·키·화면 전환·크기 변화가 있으면 다시 깨어남
+    let raf = 0;
+    function wake() { if (!raf) { frame.t = 0; raf = requestAnimationFrame(frame); } }
+
     function frame() {
-      requestAnimationFrame(frame);
-      if (!visible && !(page && page.classList.contains('is-active'))) return;   // 지금 보이는 화면의 고리는 늘 움직임
-      const cw = stack.offsetWidth, ch = stack.offsetHeight;
+      raf = 0;
+      if (!visible && !(page && page.classList.contains('is-active'))) return;   // 화면 밖이면 쉼(보이면 다시 깨어남)
       // 고리 반지름: 카드들이 살짝 틈을 두고 한 바퀴를 채우도록 (카드가 적어도 너무 작은 고리가 되지 않게)
       const R = Math.max(cw * 0.95, (n * cw * 1.14) / (2 * Math.PI));
       // 관성: 놓은 뒤에는 속도만큼 계속 돌다가 마찰로 점점 느려짐. 충분히 느려지면 가장 가까운 카드에 맞춰 멈춤
       const now = performance.now();
-      const dt = Math.min(48, now - (frame.t || now)); frame.t = now;
+      const dt = Math.min(48, now - (frame.t || now - 16.7)); frame.t = now;
       if (!drag && coasting) {
         if (Math.abs(vel) > 0.0006) {
           pos += vel * dt;
@@ -213,26 +228,43 @@
       }
       // 화면의 고리는 목표 위치를 부드럽게 따라감 (지금의 자연스러운 움직임 그대로)
       f += (pos - f) * (drag ? 0.25 : 0.12);
+      const still = !drag && !coasting && Math.abs(pos - f) < 0.0005;
+      if (still) f = pos;
       front = mod(Math.round(f), n);
-      const live = overEl === cards[front].el && !drag && !coasting && performance.now() >= lockUntil;
+      const live = overEl === cards[front].el && !drag && !coasting && now >= lockUntil;
 
       // 고리 전체: 고리 중심을 화면 안쪽으로 밀어 맨 앞 카드가 제 크기로 보이게, 살짝 내려다보는 각도
-      stack.style.transform = `translateY(${(-ch * 0.04).toFixed(1)}px) translateZ(${(-R).toFixed(1)}px) rotateX(-7deg) rotateY(${(-f * STEP_DEG).toFixed(3)}deg)`;
+      const st = `translateY(${(-ch * 0.04).toFixed(1)}px) translateZ(${(-R).toFixed(1)}px) rotateX(-7deg) rotateY(${(-f * STEP_DEG).toFixed(3)}deg)`;
+      if (st !== lastStack) { stack.style.transform = st; lastStack = st; }
 
+      let settled = still;
       cards.forEach((c, i) => {
         const s = mod(i - f + n / 2, n) - n / 2;   // 이 카드가 가운데에서 몇 장 떨어져 있는지 (-n/2 ~ n/2)
         const isFront = i === front && Math.abs(s) < 0.5;
-        c.lift = lerp(c.lift, isFront ? (live ? 1 : 0.45) : 0, 0.2);
+        c.goal = isFront ? (live ? 1 : 0.45) : 0;
+        c.lift = lerp(c.lift, c.goal, 0.2);
+        if (Math.abs(c.lift - c.goal) < 0.002) c.lift = c.goal; else settled = false;
         const out = R + 40 * c.lift;              // 가운데 카드는 앞으로 조금 들려 나옴
-        c.el.style.transform = `rotateY(${(i * STEP_DEG).toFixed(3)}deg) translateZ(${out.toFixed(1)}px) translateY(${(-14 * c.lift).toFixed(1)}px)`;
+        const t = `rotateY(${(i * STEP_DEG).toFixed(3)}deg) translateZ(${out.toFixed(1)}px) translateY(${(-14 * c.lift).toFixed(1)}px)`;
+        if (t !== c.t) { c.el.style.transform = t; c.t = t; }
         // 앞쪽은 또렷하게, 옆으로 돌아갈수록 살짝 흐리게. 뒤쪽 반은 카드 뒷면이 은은하게
-        const a = Math.abs(s) / (n / 2);         // 0(가운데) ~ 1(맨 뒤)
         // (투명도를 카드 전체에 주면 브라우저가 카드를 납작하게 만들어 뒷면에 앞면이 거울처럼 비치므로, 앞면·뒷면에 따로 줌)
-        c.el.style.setProperty('--o', (1 - a * 0.55).toFixed(3));
-        c.el.style.pointerEvents = Math.abs(s * STEP_DEG) < 80 ? 'auto' : 'none';
-        c.el.classList.toggle('on', isFront && live);
+        const a = Math.abs(s) / (n / 2);         // 0(가운데) ~ 1(맨 뒤)
+        const o = (1 - a * 0.55).toFixed(3);
+        if (o !== c.o) { if (c.face) c.face.style.opacity = o; if (c.back) c.back.style.opacity = o; c.o = o; }
+        const pe = Math.abs(s * STEP_DEG) < 80 ? 'auto' : 'none';
+        if (pe !== c.pe) { c.el.style.pointerEvents = pe; c.pe = pe; }
+        const on = isFront && live;
+        if (on !== c.on) { c.el.classList.toggle('on', on); c.on = on; }
       });
+      if (!settled) raf = requestAnimationFrame(frame);
     }
-    requestAnimationFrame(frame);
+
+    // 고리를 움직이는 모든 입력에서 깨움
+    ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'lostpointercapture', 'pointerover', 'pointerleave', 'wheel', 'keydown', 'click']
+      .forEach((type) => scene.addEventListener(type, wake, { passive: true }));
+    window.addEventListener('pager:change', () => { wake(); setTimeout(wake, 1300); });   // 넘어오는 동안 잠갔던 것이 풀릴 때도
+    window.addEventListener('resize', wake);
+    wake();
   });
 })();
