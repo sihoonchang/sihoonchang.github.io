@@ -4,6 +4,15 @@
   "note": "카드뉴스 목록 원본. 최신순. titleSource: manual(직접 적음)·ocr(첫 장 글씨)·caption(캡션 첫 줄)·none. 이미 있는 게시물의 제목·사진은 자동 작업이 덮어쓰지 않음",
   "posts": [
     {
+      "shortcode": "DgXTiJeiI8_",
+      "id": "18162200620506434",
+      "timestamp": "2026-11-30T11:32:32+0000",
+      "image": "images/carousel-13/01.jpg",
+      "title": "빈 티드에서 만난 의외의 SUSE",
+      "titleSource": "ocr",
+      "alt": "카드뉴스 첫 장. '빈 티드에서 만난 의외의 SUSE' 문구"
+    },
+    {
       "shortcode": "DgK1awkiJ6M",
       "id": "18122670442971167",
       "timestamp": "2026-11-25T15:18:29+0000",
