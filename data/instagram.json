@@ -4,6 +4,15 @@
   "note": "카드뉴스 목록 원본. 최신순. titleSource: manual(직접 적음)·ocr(첫 장 글씨)·caption(캡션 첫 줄)·none. 이미 있는 게시물의 제목·사진은 자동 작업이 덮어쓰지 않음",
   "posts": [
     {
+      "shortcode": "DhZ-1SFmnpj",
+      "id": "18002232726061092",
+      "timestamp": "2026-12-26T09:00:02+0000",
+      "image": "images/carousel-15/01.jpg",
+      "title": "All right. So I'm Bruno. 네, 전 브루노라고 해요.",
+      "titleSource": "ocr",
+      "alt": "카드뉴스 첫 장. 'All right. So I'm Bruno. 네, 전 브루노라고 해요.' 문구"
+    },
+    {
       "shortcode": "DhSTbyAGmmc",
       "id": "17958514998318808",
       "timestamp": "2026-12-23T09:26:51+0000",
